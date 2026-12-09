@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>LegoCheck</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>LegoCheck</h1>
+        <small>LEGO Education WeDo 2.0</small>
+    </div>
+    <img src="icon-192.png" alt="" width="48" height="48">
+</header>
+
+<main>
+
+<div id="offlineStatus" class="notice">
+    Preparando funcionamento offline...
+</div>
+
+<section class="panel" id="boxesSection">
+    <h2>Minhas caixas</h2>
+
+    <div class="row">
+        <input id="boxName" maxlength="60" placeholder="Ex.: Caixa 01">
+        <button id="addBox">Adicionar</button>
+    </div>
+
+    <select id="boxSelect"></select>
+
+    <div class="row small-actions">
+        <button id="renameBox" class="secondary">Renomear</button>
+        <button id="deleteBox" class="danger-outline">Excluir</button>
+    </div>
+</section>
+
+<section class="summary">
+    <div><small>Esperadas</small><strong>280</strong></div>
+    <div><small>Faltantes</small><strong id="missing" class="red">0</strong></div>
+    <div><small>Conferidas</small><strong id="checked" class="green">0/104</strong></div>
+</section>
+
+<section class="panel">
+    <div class="row">
+        <strong>Progresso</strong>
+        <span id="progressText">0%</span>
+    </div>
+    <progress id="progress" max="104" value="0"></progress>
+</section>
+
+<section class="panel" id="inventorySection">
+
+    <h2>Conferência de peças</h2>
+
+    <div id="categories" class="categories"></div>
+
+    <input id="search" placeholder="Pesquisar nome ou código">
+
+    <select id="statusFilter">
+        <option value="">Todas as peças</option>
+        <option value="pending">Não conferidas</option>
+        <option value="missing">Faltantes</option>
+        <option value="complete">Completas</option>
+    </select>
+
+    <button id="completeCategory" class="secondary">
+        Confirmar pendentes desta categoria
+    </button>
+
+    <p id="results" class="muted"></p>
+    <div id="parts"></div>
+
+</section>
+
+<section class="panel" id="reportsSection">
+    <h2>Relatórios</h2>
+    <p class="muted">
+        Os PDFs incluem peças faltantes, completas e pendentes.
+    </p>
+    <button id="pdfBox">PDF da caixa selecionada</button>
+    <button id="pdfAll">PDF de todas as caixas</button>
+</section>
+
+<section class="panel" id="backupSection">
+    <h2>Backup e armazenamento</h2>
+    <button id="backup" class="secondary">Exportar backup</button>
+    <button id="restore" class="secondary">Restaurar backup</button>
+    <button id="persist" class="secondary">Proteger armazenamento</button>
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+    <p class="muted">
+        Os registros ficam neste aparelho. Mantenha backups.
+    </p>
+</section>
+
+</main>
+
+<nav>
+    <a href="#boxesSection">Caixas</a>
+    <a href="#inventorySection">Conferir</a>
+    <a href="#reportsSection">PDF</a>
+    <a href="#backupSection">Backup</a>
+</nav>
+
+<div id="imageViewer" hidden>
+    <img id="largeImage" alt="">
+    <button id="closeImage">Fechar</button>
+</div>
+
+<script src="jspdf.min.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
